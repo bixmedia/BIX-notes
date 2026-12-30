@@ -45,7 +45,7 @@ export default function App() {
   const [pin, setPin] = useState("");
   const [pinHash, setPinHash] = useState("");
   const [pinInput, setPinInput] = useState("");
-  const [pinReady, setPinReady] = useState(false);
+  const [, setPinReady] = useState(false);
   const [pinError, setPinError] = useState("");
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("Все заметки");
