@@ -92,7 +92,7 @@ export default function App() {
     setSession(newSession);
 
     // Блокируем только при новом входе или выходе
-    if (event === "SIGNED_IN" || event === "SIGNED_OUT") {
+    if (event === "SIGNED_OUT") {
       setHidden(true);
       setPin("");
       setPinInput("");
