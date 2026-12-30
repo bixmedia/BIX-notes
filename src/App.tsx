@@ -1,7 +1,7 @@
 
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import {
-  BookOpen, Plus, Search, Sun, Moon, Eye, EyeOff,
+  BookOpen, Plus, Sun, Moon, Eye, EyeOff,
   Pencil, Trash2, Folder, BriefcaseBusiness, Lightbulb,
   ListChecks, Bookmark, LogIn, LogOut, X, Save, ShieldCheck
 } from "lucide-react";
