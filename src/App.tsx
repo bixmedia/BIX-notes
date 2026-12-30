@@ -467,6 +467,131 @@ export default function App() {
     }
   }
 
+  // Экспорт всех заметок в Microsoft Word
+  async function exportToWord() {
+    if (hidden) {
+      alert("Сначала разблокируйте заметки с помощью PIN.");
+      return;
+    }
+
+    try {
+      const paragraphs: Paragraph[] = [];
+
+      paragraphs.push(
+        new Paragraph({
+          text: "BIX Notes",
+          heading: HeadingLevel.TITLE,
+          alignment: AlignmentType.CENTER
+        })
+      );
+
+      paragraphs.push(
+        new Paragraph({
+          children: [
+            new TextRun({
+              text: "Все мои заметки",
+              bold: true,
+              size: 28
+            })
+          ],
+          alignment: AlignmentType.CENTER
+        })
+      );
+
+      paragraphs.push(
+        new Paragraph({
+          text: "Дата экспорта: " + new Date().toLocaleDateString("ru-RU"),
+          alignment: AlignmentType.CENTER
+        })
+      );
+
+      paragraphs.push(new Paragraph({ text: "" }));
+
+      const categoryNames = [
+        ...new Set([
+          ...categories.map(c => c.name),
+          ...notes.map(n => n.category)
+        ])
+      ];
+
+      for (const categoryName of categoryNames) {
+        const categoryNotes = notes.filter(
+          n => n.category === categoryName
+        );
+
+        if (!categoryNotes.length) continue;
+
+        paragraphs.push(
+          new Paragraph({
+            text: categoryName,
+            heading: HeadingLevel.HEADING_1
+          })
+        );
+
+        for (const note of categoryNotes) {
+          paragraphs.push(
+            new Paragraph({
+              children: [
+                new TextRun({
+                  text: note.title,
+                  bold: true,
+                  size: 26
+                })
+              ],
+              heading: HeadingLevel.HEADING_2
+            })
+          );
+
+          paragraphs.push(
+            new Paragraph({
+              text: note.content || "Нет текста"
+            })
+          );
+
+          paragraphs.push(
+            new Paragraph({
+              children: [
+                new TextRun({
+                  text: "Создано: " +
+                    new Date(note.created_at).toLocaleString("ru-RU"),
+                  italics: true,
+                  size: 18
+                })
+              ]
+            })
+          );
+
+          paragraphs.push(new Paragraph({ text: "" }));
+        }
+      }
+
+      const doc = new Document({
+        sections: [
+          {
+            children: paragraphs
+          }
+        ]
+      });
+
+      const blob = await Packer.toBlob(doc);
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "BIX-Notes-" +
+        new Date().toISOString().slice(0, 10) + ".docx";
+
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error(error);
+      alert("Не удалось создать документ Word.");
+    }
+  }
+  
   if (loading) {
     return (
       <div className="app">
