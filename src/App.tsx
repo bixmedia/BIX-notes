@@ -703,14 +703,25 @@ export default function App() {
                   value={search}
                   onChange={e => setSearch(e.target.value)}
                 />
+                
+<>
+  <button
+    className="btn"
+    onClick={exportToWord}
+    disabled={hidden || notes.length === 0}
+  >
+    <FileDown size={18} /> Скачать Word
+  </button>
 
-                <button
-                  className="btn gold"
-                  onClick={startNewNote}
-                  disabled={hidden}
-                >
-                  <Plus size={18} /> Новая заметка
-                </button>
+  <button
+    className="btn gold"
+    onClick={startNewNote}
+    disabled={hidden}
+  >
+    <Plus size={18} /> Новая заметка
+  </button>
+</>
+
               </div>
             </div>
 
