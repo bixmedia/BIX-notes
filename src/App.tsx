@@ -10,7 +10,8 @@ import {
 import {
   BookOpen, Plus, Sun, Moon, Eye, EyeOff,
   Pencil, Trash2, Folder, BriefcaseBusiness, Lightbulb,
-  ListChecks, Bookmark, LogIn, LogOut, X, Save, ShieldCheck
+  ListChecks, Bookmark, LogIn, LogOut, X, Save, ShieldCheck,
+  FileDown
 } from "lucide-react";
 
 import {
