@@ -88,27 +88,31 @@ export default function App() {
     });
 
     const { data: listener } = supabase.auth.onAuthStateChange(
-      (_event, newSession) => {
-        setSession(newSession);
-        setHidden(true);
-        setPin("");
-        setPinInput("");
-        setPinError("");
-        setEditorOpen(false);
-        lastActivityRef.current = 0;
+  (event, newSession) => {
+    setSession(newSession);
 
-        if (timeoutRef.current) {
-          clearTimeout(timeoutRef.current);
-          timeoutRef.current = null;
-        }
+    // Блокируем только при новом входе или выходе
+    if (event === "SIGNED_IN" || event === "SIGNED_OUT") {
+      setHidden(true);
+      setPin("");
+      setPinInput("");
+      setPinError("");
+      setEditorOpen(false);
+      lastActivityRef.current = 0;
 
-        if (newSession?.user?.id) {
-          sessionStorage.removeItem(
-            "bix-activity-" + newSession.user.id
-          );
-        }
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+        timeoutRef.current = null;
       }
-    );
+
+      if (newSession?.user?.id) {
+        sessionStorage.removeItem(
+          "bix-activity-" + newSession.user.id
+        );
+      }
+    }
+  }
+);
 
     return () => listener.subscription.unsubscribe();
   }, []);
