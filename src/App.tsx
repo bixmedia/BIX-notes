@@ -13,6 +13,15 @@ import {
   ListChecks, Bookmark, LogIn, LogOut, X, Save, ShieldCheck
 } from "lucide-react";
 
+import {
+  Document,
+  Packer,
+  Paragraph,
+  TextRun,
+  HeadingLevel,
+  AlignmentType
+} from "docx";
+
 import { supabase, isSupabaseConfigured } from "./supabase";
 
 type Note = {
